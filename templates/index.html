@@ -2,23 +2,31 @@
 <html>
 <head>
     <title>To-Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>My To-Do List</h1>
-    <form action="/add" method="POST">
-        <input type="text" name="title" placeholder="Enter new task" required>
-        <button type="submit">Add Task</button>
-    </form>
 
-    <ul>
-        {% for task in tasks %}
-            <li>
-                {{ task[1] }} - {{ task[2] }}
-                <a href="/update/{{ task[0] }}">Mark Done</a>
-                <a href="/delete/{{ task[0] }}">Delete</a>
-            </li>
-        {% endfor %}
-    </ul>
+    <div class="container">
+        <h1>My To-Do List</h1>
+
+        <form action="/add" method="POST" class="task-form">
+            <input type="text" name="title" placeholder="Enter new task" required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <ul class="task-list">
+            {% for task in tasks %}
+                <li class="task-item {{ 'completed' if task[2] == 'completed' else '' }}">
+                    <span class="task-title">{{ task[1] }}</span>
+                    <span class="task-status">{{ task[2] }}</span>
+                    <div class="task-actions">
+                        <a href="/update/{{ task[0] }}" class="btn-done">Mark Done</a>
+                        <a href="/delete/{{ task[0] }}" class="btn-delete">Delete</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
 
 </body>
 </html>

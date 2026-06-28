@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #e8ecf7 0%, #d8d4f0 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px 35px;
+    width: 100%;
+    max-width: 480px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.task-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.task-form input[type="text"] {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.task-form input[type="text"]:focus {
+    border-color: #764ba2;
+}
+
+.task-form button {
+    background: #764ba2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.task-form button:hover {
+    background: #5e3a85;
+}
+
+.task-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f7f7fb;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    transition: background 0.3s;
+}
+
+.task-item:hover {
+    background: #f0eef9;
+}
+
+.task-title {
+    font-size: 16px;
+    color: #333;
+    flex: 1;
+}
+
+.task-status {
+    font-size: 12px;
+    background: #ffe6a7;
+    color: #8a6d00;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-right: 10px;
+    text-transform: capitalize;
+}
+
+.task-actions a {
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-left: 6px;
+    transition: opacity 0.3s;
+}
+
+.btn-done {
+    background: #c8f7d6;
+    color: #1a7a3c;
+}
+
+.btn-delete {
+    background: #ffd6d6;
+    color: #b91c1c;
+}
+
+.task-actions a:hover {
+    opacity: 0.7;
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.task-item.completed .task-status {
+    background: #c8f7d6;
+    color: #1a7a3c;
+}
